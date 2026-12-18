@@ -29,9 +29,14 @@ async function fetchJoke() {
   setupEl.textContent = "Loading...";
   punchlineEl.textContent = "";
 
-  // ✍️ Solve it here ✍️
-
-   
+  try {
+    const response = await fetch(JOKE_URL);
+    const joke = await response.json();
+    displayJoke(joke);
+  } catch (error) {
+    console.error(error);
+    setupEl.textContent = "Couldn't load a joke";
+  }
 }
 
 
@@ -41,13 +46,11 @@ async function fetchJoke() {
    Put the joke on the page, inside the displayJoke function:
    - set setupEl.textContent to joke.setup
    - set punchlineEl.textContent to joke.punchline
-   
    ------------------------------------------------------------ */
 
 function displayJoke(joke) {
-  // ✍️ Solve it here ✍️
-
-   
+  setupEl.textContent = joke.setup;
+  punchlineEl.textContent = joke.punchline;
 }
 
 
@@ -55,15 +58,12 @@ function displayJoke(joke) {
    Task 4: When #new-joke is clicked, load a new joke
    ------------------------------------------------------------ */
 
-// ✍️ Solve it here ✍️
-
-
+const button = document.querySelector("#new-joke");
+button.addEventListener("click", fetchJoke);
 
 
 /* ------------------------------------------------------------
    Task 3: Load a joke when the page opens
    ------------------------------------------------------------ */
 
-// ✍️ Solve it here ✍️
-
-
+fetchJoke();
